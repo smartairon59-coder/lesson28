@@ -1,0 +1,16 @@
+<html>
+    <body>
+        <h2>Convert a javscript object into a JSON string and send it to the into server</h2>
+        <p id="result"></p>
+
+        <script>
+            var myObj={name:"riya",age:12,grade:7};
+
+            var myJSON= JSON.stringfy(myObj);//converts object to JSON for sending data
+            
+            var newObj= JSON.parse(myJSON);//converts JSON into object while receiving data
+
+            document.getElementById("result").innerHTML=newObj.name;
+        </script>
+    </body>
+</html>

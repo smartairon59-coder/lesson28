@@ -1,0 +1,48 @@
+<html>
+
+<body>
+    <h2>Convert a javscript object into a JSON string and send it to the into server</h2>
+    <p id="result"></p>
+
+    <script>
+        var myObj = { name: "riya", age: 12, grade: 7 };
+
+        var myJSON = JSON.stringfy(myObj);//converts object to JSON for sending data
+
+        var newObj = JSON.parse(myJSON);//converts JSON into object while receiving data
+
+        document.getElementById("result").innerHTML = newObj.name;
+    </script>
+    <script>
+        async function add(a, b) {
+            let response = await a + b;
+            display(response)
+        }
+        function display(some) {
+            document.getElementById("result").innerHTML = some;
+
+        }
+        add(5, 20);
+
+
+
+    </script>
+
+    <h2>Javascript Callback</h2>
+    <p>do a calculation and then display the results</p>
+    
+    <p id="results"></p>
+    
+    <script>
+        function myDisplayer(value) {
+            document.getElementById("results").innerHTML = value
+        }
+        function mycalculator(num1, num2, mycallback) {
+            let sum = num1 + num2;
+            mycallback(sum);
+        }
+        mycalculator(5, 5, myDisplayer);
+    </script>
+</body>
+
+</html>
